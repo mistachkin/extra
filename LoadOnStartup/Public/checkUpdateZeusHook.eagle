@@ -70,7 +70,7 @@ namespace eval ::Eagle {
       set zeus(salt) test1234
     } else {
       foreach varName [list salt password] {
-        unset -nocomplain -zerostring -purge -- zeus($varName)
+        unset -nocomplain -maybezerostring -purge -- zeus($varName)
       }
     }
   }
@@ -124,7 +124,7 @@ namespace eval ::Eagle {
     } else {
       foreach varName [list \
           hashAlgorithmName iterationCount encodingName] {
-        unset -nocomplain -zerostring -purge -- zeus($varName)
+        unset -nocomplain -maybezerostring -purge -- zeus($varName)
       }
     }
   }

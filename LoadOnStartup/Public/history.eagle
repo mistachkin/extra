@@ -1861,7 +1861,7 @@ namespace eval :: {
     #
     # Tricky details: the finally block aggressively scrubs every
     # local variable used inside the body with [unset -nocomplain
-    # -zerostring -purge] so that no stale state lingers in this
+    # -maybezerostring -purge] so that no stale state lingers in this
     # procedure's call frame between invocations (the procedure may
     # be re-entered repeatedly during an interactive session and the
     # variables hold sensitive command text).  The variadic args list
@@ -2039,7 +2039,7 @@ namespace eval :: {
 
       return $results
     } finally {
-      unset -nocomplain -zerostring -purge -- \
+      unset -nocomplain -maybezerostring -purge -- \
           databaseFileName haveDatabase searches autoWildcard noCase \
           matchAll useDatabase importOnly quiet verbose results data \
           lines memoryLines fileLines lineCount lineIndex line \
